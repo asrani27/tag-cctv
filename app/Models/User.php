@@ -7,12 +7,13 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 
-#[Fillable(['name', 'email', 'password', 'role', 'is_active', 'password_changed_at'])]
+#[Fillable(['name', 'email', 'password', 'role', 'kelurahan_user_id', 'is_active', 'password_changed_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -24,6 +25,8 @@ class User extends Authenticatable
     public const ROLE_USER = 'user';
 
     public const ROLE_KELURAHAN = 'kelurahan';
+
+    public const ROLE_RT = 'rt';
 
     public const DEFAULT_KELURAHAN_PASSWORD = 'kelurahanbanjarmasin';
 
@@ -41,6 +44,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
             'password_changed_at' => 'datetime',
+            'kelurahan_user_id' => 'integer',
         ];
     }
 
@@ -69,10 +73,30 @@ class User extends Authenticatable
     }
 
     /**
-     * Extract kelurahan name if the user is a kelurahan account.
+     * Determine if the user is an RT account created under a kelurahan.
+     */
+    public function isRt(): bool
+    {
+        return $this->role === self::ROLE_RT;
+    }
+
+    /**
+     * Determine if the user works within a kelurahan scope (kelurahan or RT account).
+     */
+    public function hasKelurahanScope(): bool
+    {
+        return $this->isKelurahan() || $this->isRt();
+    }
+
+    /**
+     * Extract kelurahan name if the user is a kelurahan account or an RT account under one.
      */
     public function getKelurahanName(): ?string
     {
+        if ($this->isRt()) {
+            return $this->kelurahanUser?->getKelurahanName();
+        }
+
         if (! $this->isKelurahan()) {
             return null;
         }
@@ -134,6 +158,22 @@ class User extends Authenticatable
     public function usulans(): HasMany
     {
         return $this->hasMany(Usulan::class, 'user_id');
+    }
+
+    /**
+     * Get the kelurahan account that created this RT account.
+     */
+    public function kelurahanUser(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'kelurahan_user_id');
+    }
+
+    /**
+     * Get the RT accounts created by this kelurahan account.
+     */
+    public function rtUsers(): HasMany
+    {
+        return $this->hasMany(self::class, 'kelurahan_user_id');
     }
 
     /**

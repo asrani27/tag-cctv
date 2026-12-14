@@ -36,7 +36,7 @@ class UsulanPolicy
             return true;
         }
 
-        if ($user->isKelurahan()) {
+        if ($user->hasKelurahanScope()) {
             $kelurahanName = $user->getKelurahanName();
             if ($kelurahanName && strcasecmp((string) $usulan->kelurahan, $kelurahanName) === 0) {
                 return true;
@@ -51,7 +51,7 @@ class UsulanPolicy
      */
     public function create(User $user): bool
     {
-        if ($user->isKelurahan() && $user->hasDefaultPassword()) {
+        if ($user->hasKelurahanScope() && $user->hasDefaultPassword()) {
             return false;
         }
 
@@ -67,7 +67,7 @@ class UsulanPolicy
             return false;
         }
 
-        if ($user->isKelurahan() && $user->hasDefaultPassword()) {
+        if ($user->hasKelurahanScope() && $user->hasDefaultPassword()) {
             return false;
         }
 
@@ -75,7 +75,7 @@ class UsulanPolicy
             return true;
         }
 
-        if ($user->isKelurahan()) {
+        if ($user->hasKelurahanScope()) {
             $kelurahanName = $user->getKelurahanName();
             if ($kelurahanName && strcasecmp((string) $usulan->kelurahan, $kelurahanName) === 0) {
                 return true;
@@ -94,7 +94,7 @@ class UsulanPolicy
             return false;
         }
 
-        if ($user->isKelurahan() && $user->hasDefaultPassword()) {
+        if ($user->hasKelurahanScope() && $user->hasDefaultPassword()) {
             return false;
         }
 

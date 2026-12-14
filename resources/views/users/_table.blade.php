@@ -25,6 +25,8 @@
                             <x-badge variant="emerald" size="xs">Superadmin</x-badge>
                         @elseif ($user->isKelurahan())
                             <x-badge variant="indigo" size="xs">Kelurahan</x-badge>
+                        @elseif ($user->isRt())
+                            <x-badge variant="amber" size="xs">RT</x-badge>
                         @else
                             <x-badge variant="slate" size="xs">Surveyor</x-badge>
                         @endif

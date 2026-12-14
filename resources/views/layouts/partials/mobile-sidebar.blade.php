@@ -37,7 +37,7 @@
             </div>
 
             <nav class="space-y-1.5 mt-4">
-                @if (auth()->user()?->isKelurahan())
+                @if (auth()->user()?->hasKelurahanScope())
                     <a
                         href="{{ route('usulans.index') }}"
                         class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium {{ request()->routeIs('usulans.*') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}"
@@ -57,6 +57,18 @@
                         </svg>
                         Profil
                     </a>
+
+                    @if (auth()->user()?->isKelurahan())
+                        <a
+                            href="{{ route('rt-users.index') }}"
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium {{ request()->routeIs('rt-users.*') ? 'bg-emerald-50 text-emerald-700 font-semibold' : 'text-slate-600 hover:bg-slate-100' }}"
+                        >
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                            Pengguna RT
+                        </a>
+                    @endif
                 @else
                     <a
                         href="{{ route('dashboard') }}"
@@ -129,8 +141,8 @@
                     <p class="text-xs font-semibold text-slate-800 truncate">{{ auth()->user()->name ?? 'Pengguna' }}</p>
                     @if (auth()->user()?->isSuperAdmin())
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">Superadmin</span>
-                    @elseif (auth()->user()?->isKelurahan())
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-800 shrink-0">Kelurahan</span>
+                    @elseif (auth()->user()?->hasKelurahanScope())
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-800 shrink-0">{{ auth()->user()?->isRt() ? "RT" : "Kelurahan" }}</span>
                     @else
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-200 text-slate-700 shrink-0">Surveyor</span>
                     @endif

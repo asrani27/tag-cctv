@@ -18,7 +18,7 @@ class AuthController extends Controller
         if (Auth::check()) {
             $user = Auth::user();
 
-            if ($user->isKelurahan()) {
+            if ($user->hasKelurahanScope()) {
                 return $user->hasDefaultPassword()
                     ? redirect()->route('profile.edit')
                     : redirect()->route('usulans.index');
@@ -55,12 +55,12 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            if ($user->isKelurahan() && $user->hasDefaultPassword()) {
+            if ($user->hasKelurahanScope() && $user->hasDefaultPassword()) {
                 return redirect()->route('profile.edit')
                     ->with('warning', 'Akun Anda masih menggunakan kata sandi default. Anda wajib mengganti kata sandi terlebih dahulu sebelum dapat menginput data usulan.');
             }
 
-            $targetRoute = $user->isKelurahan()
+            $targetRoute = $user->hasKelurahanScope()
                 ? route('usulans.index')
                 : route('dashboard');
 

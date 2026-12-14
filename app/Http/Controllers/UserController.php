@@ -80,9 +80,13 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-            'role' => ['required', 'string', Rule::in([User::ROLE_SUPERADMIN, User::ROLE_USER, User::ROLE_KELURAHAN])],
+            'role' => ['required', 'string', Rule::in([User::ROLE_SUPERADMIN, User::ROLE_USER, User::ROLE_KELURAHAN, User::ROLE_RT])],
             'is_active' => ['nullable', 'boolean'],
         ]);
+
+        if ($user->isRt() !== ($validated['role'] === User::ROLE_RT)) {
+            return back()->withInput()->withErrors(['role' => 'Role akun RT hanya dapat diatur melalui menu Pengguna RT milik kelurahan.']);
+        }
 
         if ($user->id === $request->user()->id) {
             if ($validated['role'] !== User::ROLE_SUPERADMIN) {

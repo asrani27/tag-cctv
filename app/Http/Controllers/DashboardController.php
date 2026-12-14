@@ -18,7 +18,7 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        if ($user->isKelurahan()) {
+        if ($user->hasKelurahanScope()) {
             return redirect()->route('usulans.index');
         }
 

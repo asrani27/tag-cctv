@@ -40,8 +40,8 @@
                     <h2 class="text-lg font-bold text-slate-900 truncate">{{ $user->name }}</h2>
                     @if ($user->isSuperAdmin())
                         <x-badge variant="emerald" size="xs">Superadmin</x-badge>
-                    @elseif ($user->isKelurahan())
-                        <x-badge variant="indigo" size="xs">Kelurahan</x-badge>
+                    @elseif ($user->hasKelurahanScope())
+                        <x-badge variant="indigo" size="xs">{{ $user->isRt() ? "RT" : "Kelurahan" }}</x-badge>
                     @else
                         <x-badge variant="slate" size="xs">Surveyor</x-badge>
                     @endif

@@ -8,6 +8,7 @@ use App\Http\Controllers\KelurahanController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicSurveyController;
+use App\Http\Controllers\RtUserController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\SurveyPhotoController;
 use App\Http\Controllers\UserController;
@@ -69,6 +70,14 @@ Route::middleware('auth')->group(function () {
     // Export Usulan Excel (defined before resource to avoid {usulan} catch)
     Route::get('usulans/export', [UsulanController::class, 'export'])->name('usulans.export');
     Route::resource('usulans', UsulanController::class);
+
+    // Kelurahan-only: manage RT accounts within own kelurahan
+    Route::middleware('kelurahan')->group(function () {
+        Route::patch('rt-users/{rtUser}/toggle-status', [RtUserController::class, 'toggleStatus'])->name('rt-users.toggle-status');
+        Route::resource('rt-users', RtUserController::class)
+            ->parameters(['rt-users' => 'rtUser'])
+            ->except(['show']);
+    });
 
     // Superadmin-only routes
     Route::middleware('superadmin')->group(function () {

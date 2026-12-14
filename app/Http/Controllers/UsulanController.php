@@ -97,7 +97,7 @@ class UsulanController extends Controller
             'currentStatus' => $filters['status'],
             'currentUserId' => $filters['user_id'],
             'isSuperAdmin' => $user->isSuperAdmin(),
-            'isKelurahanWithDefaultPassword' => $user->isKelurahan() && $user->hasDefaultPassword(),
+            'isKelurahanWithDefaultPassword' => $user->hasKelurahanScope() && $user->hasDefaultPassword(),
         ]);
     }
 
@@ -154,7 +154,7 @@ class UsulanController extends Controller
 
     public function create(Request $request): View|RedirectResponse
     {
-        if ($request->user()?->isKelurahan() && $request->user()?->hasDefaultPassword()) {
+        if ($request->user()?->hasKelurahanScope() && $request->user()?->hasDefaultPassword()) {
             return redirect()->route('profile.edit')
                 ->with('warning', 'Anda wajib mengganti kata sandi default terlebih dahulu sebelum dapat menginput data usulan.');
         }
@@ -170,7 +170,7 @@ class UsulanController extends Controller
             $currentJenis = Usulan::JENIS_CCTV;
         }
 
-        if ($user && $user->isKelurahan()) {
+        if ($user && $user->hasKelurahanScope()) {
             $defaultKelurahan = $user->getKelurahanName();
             if ($defaultKelurahan) {
                 try {
@@ -202,7 +202,7 @@ class UsulanController extends Controller
 
     public function store(UsulanRequest $request): RedirectResponse
     {
-        if ($request->user()?->isKelurahan() && $request->user()?->hasDefaultPassword()) {
+        if ($request->user()?->hasKelurahanScope() && $request->user()?->hasDefaultPassword()) {
             return redirect()->route('profile.edit')
                 ->with('warning', 'Anda wajib mengganti kata sandi default terlebih dahulu sebelum dapat menginput data usulan.');
         }
@@ -252,7 +252,7 @@ class UsulanController extends Controller
 
     public function edit(Request $request, Usulan $usulan): View|RedirectResponse
     {
-        if ($request->user()?->isKelurahan() && $request->user()?->hasDefaultPassword()) {
+        if ($request->user()?->hasKelurahanScope() && $request->user()?->hasDefaultPassword()) {
             return redirect()->route('profile.edit')
                 ->with('warning', 'Anda wajib mengganti kata sandi default terlebih dahulu sebelum dapat mengubah data usulan.');
         }
@@ -280,7 +280,7 @@ class UsulanController extends Controller
 
     public function update(UsulanRequest $request, Usulan $usulan): RedirectResponse
     {
-        if ($request->user()?->isKelurahan() && $request->user()?->hasDefaultPassword()) {
+        if ($request->user()?->hasKelurahanScope() && $request->user()?->hasDefaultPassword()) {
             return redirect()->route('profile.edit')
                 ->with('warning', 'Anda wajib mengganti kata sandi default terlebih dahulu sebelum dapat mengubah data usulan.');
         }

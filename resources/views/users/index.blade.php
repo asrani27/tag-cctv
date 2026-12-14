@@ -32,6 +32,7 @@
                     <option value="superadmin" @selected($currentRole === 'superadmin')>Superadmin</option>
                     <option value="user" @selected($currentRole === 'user')>Surveyor (User)</option>
                     <option value="kelurahan" @selected($currentRole === 'kelurahan')>Kelurahan</option>
+                    <option value="rt" @selected($currentRole === 'rt')>RT</option>
                 </select>
             </div>
             <div>

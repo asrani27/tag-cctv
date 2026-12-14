@@ -72,6 +72,18 @@ class UserFactory extends Factory
     }
 
     /**
+     * Indicate that the user is an RT account under the given kelurahan account.
+     */
+    public function rt(User $kelurahanUser): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'RT '.fake()->name(),
+            'role' => User::ROLE_RT,
+            'kelurahan_user_id' => $kelurahanUser->id,
+        ]);
+    }
+
+    /**
      * Indicate that the user is inactive.
      */
     public function inactive(): static

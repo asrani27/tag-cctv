@@ -51,7 +51,7 @@ class SurveyController extends Controller
     {
         $user = $request->user();
 
-        if ($user->isKelurahan()) {
+        if ($user->hasKelurahanScope()) {
             return redirect()->route('usulans.index');
         }
 
@@ -147,7 +147,7 @@ class SurveyController extends Controller
      */
     public function create(Request $request): View|RedirectResponse
     {
-        if ($request->user()?->isKelurahan()) {
+        if ($request->user()?->hasKelurahanScope()) {
             return redirect()->route('usulans.index');
         }
 
@@ -165,7 +165,7 @@ class SurveyController extends Controller
      */
     public function store(SurveyRequest $request): RedirectResponse
     {
-        if ($request->user()?->isKelurahan()) {
+        if ($request->user()?->hasKelurahanScope()) {
             return redirect()->route('usulans.index');
         }
 
@@ -240,7 +240,7 @@ class SurveyController extends Controller
      */
     public function edit(Request $request, SurveyLocation $survey): View|RedirectResponse
     {
-        if ($request->user()?->isKelurahan()) {
+        if ($request->user()?->hasKelurahanScope()) {
             return redirect()->route('usulans.index');
         }
 

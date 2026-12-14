@@ -207,7 +207,7 @@ class Usulan extends Model
     public function scopeApplyFilters(Builder $query, array $filters, ?User $user = null): Builder
     {
         if ($user && ! $user->isSuperAdmin()) {
-            if ($user->isKelurahan()) {
+            if ($user->hasKelurahanScope()) {
                 $kelurahanName = $user->getKelurahanName();
                 $query->where(function (Builder $q) use ($user, $kelurahanName) {
                     $q->where('user_id', $user->id);
